@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <title>Finger Draw Camera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Camera + drawing layers -->
+  <div id="stage" class="mirror">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="draw"></canvas>
+    <canvas id="sparkle"></canvas>
+    <canvas id="cursor"></canvas>
+  </div>
+
+  <!-- Status message -->
+  <div id="status">Ready</div>
+
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <button class="btn on" id="modeAir" title="Draw in the air with your finger (hand tracking)">✋ Air</button>
+    <button class="btn" id="modeTouch" title="Draw by touching the screen">👆 Touch</button>
+    <select id="gesture" title="Air-drawing gesture">
+      <option value="easy">☝️ Finger out = draw, fist = stop</option>
+      <option value="index">☝️ 1 finger = draw, ✌️ 2 = move</option>
+      <option value="pinch">🤏 Pinch = draw</option>
+    </select>
+
+    <div class="sep"></div>
+
+    <div id="swatches"></div>
+    <input type="color" id="colorPick" value="#ff3b30" title="Custom colour">
+    <input type="range" id="size" min="2" max="40" value="8" title="Brush size">
+    <button class="btn" id="glitter" title="Glitter marker">✨ Glitter</button>
+    <button class="btn" id="eraser" title="Eraser">🧽</button>
+
+    <div class="sep"></div>
+
+    <button class="btn" id="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="btn" id="clear" title="Clear all">🗑️</button>
+    <button class="btn" id="flip" title="Switch front/back camera">🔄</button>
+    <button class="btn" id="hideCam" title="Show/hide camera">📷</button>
+    <button class="btn" id="save" title="Save picture">💾</button>
+  </div>
+
+  <!-- Start screen -->
+  <div id="start">
+    <h1>✍️ Finger Draw Camera</h1>
+    <p>
+      <b>Air mode:</b> point your <b>index finger</b> at the camera to draw, make a <b>fist</b> to stop.<br>
+      You can also draw on the screen with your finger or mouse at any time.
+    </p>
+    <button class="btn" id="startBtn">Start Camera</button>
+    <p id="err"></p>
+  </div>
+
+  <script>
+    // Show any script error on screen so problems are visible
+    window.addEventListener('error', function (e) {
+      var el = document.getElementById('err');
+      if (el) el.textContent = 'Error: ' + e.message;
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
